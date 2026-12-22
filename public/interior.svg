@@ -1,0 +1,31 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 540">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#564634"/><stop offset=".47" stop-color="#ffe3ad"/><stop offset="1" stop-color="#ad9274"/></linearGradient>
+<linearGradient id="cream"><stop stop-color="#a69782"/><stop offset=".4" stop-color="#eee1c6"/><stop offset="1" stop-color="#baa992"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#383735"/><stop offset=".65" stop-color="#aea9a1"/><stop offset="1" stop-color="#55514d"/></linearGradient>
+<linearGradient id="wood" x2=".9" y2=".2"><stop stop-color="#563b28"/><stop offset=".5" stop-color="#ba8258"/><stop offset="1" stop-color="#805237"/></linearGradient>
+<pattern id="tiles" width="100" height="46" patternUnits="userSpaceOnUse"><path d="M0 0H100M0 23H100M50 0v23M0 23v23" fill="none" stroke="#685640" stroke-opacity=".44" stroke-width="2"/></pattern>
+<pattern id="floor" width="85" height="600" patternTransform="skewX(-38)" patternUnits="userSpaceOnUse"><rect width="85" height="600" fill="url(#wood)"/></pattern>
+<g id="cabinet"><rect width="134" height="224" fill="url(#cream)" stroke="#463b2e" stroke-width="3"/><rect x="14" y="14" width="106" height="196" fill="#c4b599" stroke="#897a66" stroke-width="4"/><path d="M110 153v40" stroke="#292721" stroke-width="5"/></g>
+<g id="pair"><use href="#cabinet"/><use href="#cabinet" transform="translate(268) scale(-1 1)"/></g>
+<g id="lamp"><path d="M0 0v89" stroke="#26231f" stroke-width="5"/><path fill="#241f19" d="M-13 85h26v16q54 16 63 71H-76q9-55 63-71z"/><ellipse fill="#e4a351" rx="76" ry="8" cy="172"/><ellipse fill="#fff3c9" rx="62" ry="5" cy="174"/></g>
+<g id="plant"><path fill="#34462b" d="M0 0q-112-37-85-80Q-14-76 0 0q-123-174-42-158Q-11-140 0 0q-4-186 38-156Q71-135 0 0q39-135 89-112Q103-87 0 0q82-85 98-43Q67-11 0 0"/><path fill="#c58c58" d="M-48-6h96L33 68h-66z"/></g>
+<g id="panel"><rect width="279" height="200" fill="#304251" stroke="#152332" stroke-width="5"/><rect x="20" y="20" width="239" height="160" fill="#253746" stroke="#182839" stroke-width="5"/><rect x="110" y="28" width="60" height="9" rx="4" fill="#141514"/></g>
+</defs>
+<path fill="url(#wall)" d="M0 0h1600v540H0z"/><path fill="url(#tiles)" d="M0 0h1600v340H0z"/>
+<path fill="url(#floor)" d="M0 410h1600v130H0z"/>
+<path fill="#bdd0cb" stroke="#ede1cf" stroke-width="22" d="M527 0h330v308H527z"/>
+<path stroke="#faf3e1" stroke-width="11" d="M692 0v308M527 154h330"/>
+<use href="#pair" x="12" y="-62"/><use href="#pair" x="280" y="-62"/><use href="#pair" x="840" y="-62"/><use href="#pair" x="1320" y="-62"/>
+<path fill="url(#steel)" d="M1140 0h141v90l55 65v18h-251v-18l55-65z"/>
+<path fill="#28241f" d="M1085 158h251v15h-251zM0 305h1600v160H0z"/>
+<use href="#pair" x="12" y="316"/><use href="#pair" x="280" y="316"/><use href="#pair" x="840" y="316"/><use href="#pair" x="1320" y="316"/>
+<rect x="1098" y="287" width="230" height="180" fill="url(#steel)"/><rect x="1113" y="338" width="200" height="113" fill="#242320"/>
+<path stroke="#211e1c" stroke-width="25" stroke-dasharray="6 38" d="M1125 311h200"/>
+<path fill="url(#wood)" d="M0 0h112v540H0zM1460 0h140v540h-140z"/>
+<use href="#plant" transform="translate(235 241) scale(.92)"/><use href="#plant" transform="translate(1388 267) scale(.56)"/>
+<path fill="url(#cream)" d="M314 308h945l108 72H205z"/><path fill="#c0ab8c" d="M205 380h1162v22H205z"/>
+<use href="#panel" x="228" y="402"/><use href="#panel" x="507" y="402"/><use href="#panel" x="786" y="402"/><use href="#panel" x="1065" y="402"/>
+<path d="M565 332v-92a38 38 0 0 1 76 0v21" stroke="#232423" stroke-width="13" fill="none"/>
+<use href="#lamp" x="397" y="-35"/><use href="#lamp" x="800" y="-35"/><use href="#lamp" x="1203" y="-35"/>
+</svg>

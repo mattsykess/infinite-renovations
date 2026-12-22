@@ -1,0 +1,387 @@
+@reference "./theme.css";
+
+@layer components {
+  html {
+    scroll-padding-top: 1rem;
+  }
+  body {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  h2 {
+    @apply text-[clamp(1.5rem,3vw,1.85rem)] leading-tight;
+  }
+  header {
+    @apply relative z-20;
+  }
+  .strip {
+    @apply flex flex-wrap items-center justify-center gap-x-5 bg-brand px-2 py-2 text-[10px] font-bold text-white sm:justify-start sm:px-4 sm:text-xs;
+  }
+  .strip a,
+  .foot a,
+  .foot p {
+    @apply flex items-center gap-1.5;
+  }
+  .strip span {
+    @apply ml-auto hidden items-center gap-1.5 md:flex;
+  }
+  .strip svg,
+  .foot svg {
+    @apply size-3.5 shrink-0;
+  }
+  .strip a:hover,
+  .foot a:hover {
+    @apply underline;
+  }
+  .bar {
+    @apply relative mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 text-heading lg:h-[92px];
+  }
+  .logo {
+    @apply absolute top-2 left-1/2 z-10 w-[132px] -translate-x-1/2 lg:top-4 lg:w-41;
+  }
+  .menu {
+    @apply grid size-11 place-items-center rounded-full bg-white/80 text-brand lg:hidden;
+  }
+  .bar > .action {
+    @apply size-10 min-h-0 gap-0 p-0 text-[0px] before:hidden lg:absolute lg:right-5 lg:mt-4 lg:h-11 lg:w-auto lg:gap-2 lg:pr-6 lg:text-[11px] lg:before:block lg:before:bg-white;
+  }
+  .bar > .action span {
+    @apply size-10 shrink-0;
+  }
+  .bar > .action svg {
+    width: 18px;
+    height: 18px;
+  }
+  nav {
+    @apply absolute inset-x-0 top-full hidden max-h-[75dvh] overflow-auto bg-white px-5 py-3 font-semibold shadow-lg lg:static lg:mt-4 lg:flex lg:max-h-none lg:w-full lg:items-center lg:justify-center lg:gap-5 lg:overflow-visible lg:bg-transparent lg:p-0 lg:text-[13px] lg:shadow-none xl:gap-8 xl:text-[15px];
+  }
+  nav[data-open='true'] {
+    display: flex;
+  }
+  nav > a,
+  .dropdown > a {
+    @apply flex min-h-11 items-center hover:text-royal;
+  }
+  .dropdown {
+    @apply relative flex flex-wrap items-center justify-between lg:justify-start;
+  }
+  .dropdown > button {
+    @apply grid size-11 place-items-center text-brand lg:w-5 lg:text-heading;
+  }
+  .submenu {
+    @apply w-full border-t-4 border-royal bg-white lg:absolute lg:top-full lg:-left-4 lg:z-20 lg:w-[270px] lg:shadow-xl;
+  }
+  .rowlink {
+    @apply flex items-center gap-2 border-b border-slate-100 px-4 py-3 text-sm text-body hover:bg-mist;
+  }
+  .rowlink svg {
+    @apply text-brand;
+  }
+  @media (width<64rem) {
+    nav {
+      flex-direction: column;
+    }
+    .dropdown > a {
+      flex: 1;
+    }
+  }
+  @media (width>=64rem) {
+    .bar .logo {
+      left: calc(50% - 96px);
+    }
+    nav {
+      padding-right: 100px;
+    }
+    nav > a:nth-child(4) {
+      margin-left: 185px;
+    }
+  }
+  .hero {
+    @apply relative flex min-h-[410px] flex-col items-center justify-center gap-5 px-5 pt-12 pb-10 text-center text-white sm:min-h-[385px];
+  }
+  .hero {
+    background:
+      linear-gradient(
+        90deg,
+        #0a152435,
+        #0a152476 40%,
+        #0a152476 60%,
+        #0a152435
+      ),
+      linear-gradient(#14172040, #0c192976),
+      url('/interior.svg') center 51% / cover;
+  }
+  .hero h1 {
+    @apply max-w-[820px] text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.13] text-white;
+  }
+  .hero h1,
+  .hero p,
+  .hero-label {
+    text-shadow: 0 2px 6px #12141d77;
+  }
+  .hero p {
+    @apply max-w-2xl leading-snug;
+  }
+  .hero-label {
+    @apply flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase before:h-px before:w-10 before:bg-white/60 after:h-px after:w-10 after:bg-white/60 sm:text-xs;
+  }
+  .photo-label {
+    @apply absolute right-3 bottom-2 rounded bg-black/50 px-2 py-0.5 text-[10px] font-medium text-white;
+  }
+  .panel {
+    @apply mx-auto my-6 max-w-6xl rounded-panel border border-brand bg-paper/95 px-5 py-8 text-center shadow-panel sm:my-8 sm:px-8 sm:py-10;
+  }
+  .panel > p:first-child {
+    @apply justify-center;
+  }
+  .panel h2 {
+    @apply mt-2.5 mb-3;
+  }
+  .panel > p:nth-child(3) {
+    @apply mx-auto max-w-xl;
+  }
+  .showcase {
+    @apply relative isolate mt-8 flex min-h-[400px] flex-col justify-between gap-8 overflow-hidden rounded-lg p-4 pb-10 text-left text-white md:min-h-[360px] md:flex-row-reverse md:items-end md:p-7;
+  }
+  .showcase img,
+  .service-icon {
+    @apply absolute inset-0 -z-20 size-full object-cover;
+  }
+  .service-icon {
+    @apply m-auto size-64 opacity-45;
+  }
+  .showcase:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, #040b15fa, #0a101966 55%, #0710191a);
+  }
+  .showcase [role='tablist'] {
+    @apply grid grid-cols-2 gap-2 md:flex md:flex-col md:items-end md:gap-1.5 md:pb-3;
+  }
+  .showcase [role='tab'] {
+    @apply min-h-10 rounded-lg border border-white/30 bg-black/60 px-3 text-xs font-bold hover:bg-navy md:min-h-8;
+  }
+  .showcase [aria-selected='true'] {
+    @apply border-white bg-brand shadow-button;
+  }
+  .showcase h3 {
+    @apply text-2xl text-white;
+  }
+  .showcase ul {
+    @apply my-5 flex flex-wrap gap-x-5 gap-y-1 text-xs font-medium;
+  }
+  .showcase li {
+    @apply flex items-center gap-2 before:size-1.5 before:rounded-full before:bg-sky-400;
+  }
+  .showcase :focus-visible,
+  .steps :focus-visible,
+  .hero :focus-visible,
+  .strip :focus-visible {
+    outline-color: white;
+    outline-offset: 2px;
+  }
+  .why {
+    @apply grid overflow-hidden border-slate-200 p-0 text-left lg:grid-cols-2;
+  }
+  .comparison {
+    @apply relative isolate min-h-72 overflow-hidden bg-navy;
+  }
+  .comparison:before,
+  .comparison > div:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/painting.webp') center bottom / auto 205% no-repeat;
+  }
+  .comparison > div:before {
+    background-position: center top;
+  }
+  .comparison {
+    aspect-ratio: 1.8;
+    width: 100%;
+  }
+  @media (width>=64rem) {
+    .comparison {
+      aspect-ratio: auto;
+    }
+  }
+  .comparison > div {
+    @apply absolute inset-0;
+  }
+  .comparison span {
+    @apply absolute top-3 left-3 rounded-full bg-brand px-2 py-1 text-[10px] font-extrabold text-white uppercase;
+  }
+  .comparison span + span {
+    @apply right-3 left-auto;
+  }
+  .comparison i {
+    @apply absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-button;
+  }
+  .comparison svg {
+    @apply absolute top-1/2 left-1/2 size-10 -translate-1/2 rounded-full border-2 border-brand bg-white p-1.5 text-brand shadow-button;
+  }
+  .comparison input {
+    @apply absolute inset-0 h-full w-full cursor-ew-resize opacity-0;
+  }
+  .comparison:focus-within svg {
+    outline: 4px solid var(--color-navy);
+  }
+  .why-copy {
+    @apply p-5 sm:p-9;
+  }
+  .proofs {
+    @apply my-6 grid gap-3 sm:grid-cols-2;
+  }
+  .proofs article {
+    @apply rounded-lg border border-slate-200 bg-white p-4 text-xs;
+  }
+  .proofs svg {
+    @apply mb-3 size-5 text-brand;
+  }
+  .proofs h3 {
+    @apply mb-1.5 text-sm;
+  }
+  .steps {
+    @apply my-8 flex flex-col gap-2 text-white md:min-h-72 md:flex-row lg:min-h-64;
+  }
+  .steps button {
+    @apply relative isolate flex flex-wrap items-center gap-3 overflow-hidden rounded-xl bg-navy p-4 text-left md:flex-1 md:flex-col md:flex-nowrap md:px-3 md:text-center;
+  }
+  .steps button:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('/blueprint.webp') center/cover;
+    opacity: 0.15;
+  }
+  .steps button:nth-child(even) {
+    @apply bg-[#285581];
+  }
+  .steps button[aria-expanded='true'] {
+    @apply justify-center bg-[#103a64] p-6 text-center md:flex-[4];
+  }
+  .steps button > svg {
+    @apply absolute -right-4 -bottom-5 -z-10 size-28 opacity-15 md:size-40;
+  }
+  .steps b {
+    @apply font-heading text-2xl text-blueprint;
+  }
+  .steps strong {
+    @apply flex-1 text-xs uppercase md:grow-0;
+  }
+  .steps button[aria-expanded='false'] strong {
+    @apply md:rotate-180 md:[writing-mode:vertical-rl];
+  }
+  .steps button[aria-expanded='true'] strong {
+    @apply w-full flex-none font-heading text-lg normal-case;
+  }
+  .steps span {
+    @apply max-w-xs text-sm;
+  }
+  .reviews {
+    @apply relative mx-auto mt-10 mb-6 max-w-[900px];
+  }
+  .reviews article {
+    @apply mx-auto max-w-[460px] rounded-xl border-t-4 border-royal bg-white p-5 text-left text-sm shadow-panel sm:p-7;
+  }
+  .reviews article[data-position='0'] {
+    @apply relative z-10;
+  }
+  .reviews article:not([data-position='0']) {
+    @apply absolute top-1/2 left-0 hidden max-h-52 w-[38%] -translate-y-1/2 overflow-hidden opacity-40 blur-[1px] md:block;
+  }
+  .reviews article[data-position='1'] {
+    @apply right-0 left-auto;
+  }
+  .reviews blockquote {
+    @apply my-4;
+  }
+  .reviewer {
+    @apply flex items-center gap-3 border-t border-slate-100 pt-3 text-xs;
+  }
+  .reviewer > b {
+    @apply grid size-9 place-items-center rounded-full bg-royal text-white;
+  }
+  .reviewer strong {
+    @apply text-royal;
+  }
+  .controls {
+    @apply mb-5 flex justify-center text-royal;
+  }
+  .controls button {
+    @apply grid size-10 place-items-center;
+  }
+  .controls span {
+    @apply h-2 w-2 rounded-full bg-blueprint;
+  }
+  .controls [aria-pressed='true'] span {
+    @apply w-6 bg-royal;
+  }
+  .estimate {
+    @apply mt-8 grid gap-4 text-left sm:grid-cols-2;
+  }
+  .estimate label {
+    @apply grid gap-1 text-[11px] font-bold tracking-wide uppercase;
+  }
+  .estimate :is(input, textarea, select) {
+    @apply w-full min-w-0 rounded border border-slate-300 bg-white p-2.5 text-base font-normal tracking-normal normal-case sm:text-sm;
+  }
+  .estimate input::file-selector-button {
+    @apply mr-3 cursor-pointer font-bold text-royal;
+  }
+  .foot {
+    @apply mx-auto grid max-w-6xl gap-8 px-6 py-10 text-[13px] font-medium text-heading sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr];
+  }
+  .foot > div {
+    @apply flex flex-col items-start gap-2.5;
+  }
+  .foot h3 {
+    @apply mb-2 tracking-wider uppercase;
+  }
+  .foot svg {
+    @apply text-royal;
+  }
+  .foot .social {
+    @apply grid size-7 place-items-center rounded bg-brand text-base font-bold text-white;
+  }
+  .social:nth-child(2) {
+    background: linear-gradient(45deg, orange, crimson, purple);
+  }
+  .social:nth-child(even):not(:nth-child(2)) {
+    background: #d51823;
+  }
+  .social:nth-child(5) {
+    @apply bg-white text-brand;
+  }
+}
+main h1:not(.hero h1) {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+nav [aria-current='page'] {
+  color: var(--color-royal);
+}
+@layer components {
+  .review-actions {
+    @apply flex flex-wrap items-center justify-center gap-3;
+  }
+  .review-actions .action {
+    @apply min-h-[38px] gap-2.5 pr-6 text-[9.5px] font-black before:bg-mist hover:before:bg-blueprint;
+  }
+  .review-actions .action span {
+    @apply size-[34px]!;
+  }
+  .review-actions svg {
+    @apply size-3.5;
+  }
+  .google-reviews {
+    @apply inline-flex h-[38px] items-center gap-1.5 rounded-[7px] border border-navy bg-linear-to-b from-[#2384cf] to-brand pl-4 pr-2 text-[11px] font-black text-white shadow-[0_2px_9px_#10264a50] hover:from-brand hover:to-royal;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .area-card:not(:hover):not(:focus-within) .action {
+    opacity: 0;
+  }
+}

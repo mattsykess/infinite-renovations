@@ -1,0 +1,117 @@
+@reference "./theme.css";
+@layer components {
+  .about-page > :is(#ryan, #testimonials) {
+    scroll-margin-top: 10rem;
+  }
+  .about-page .direct {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  }
+  .review-intro {
+    @apply relative isolate overflow-hidden px-6 py-16 text-center text-white md:py-24;
+    background: linear-gradient(125deg, #091e56, #0976ce 60%, #1894ff);
+  }
+  .review-intro > p:first-of-type {
+    @apply justify-center text-blue-100;
+  }
+  .about-page .review-intro h1 {
+    @apply mt-4 text-[clamp(2rem,3.4vw,3rem)] text-white drop-shadow-md;
+  }
+  .ornaments {
+    @apply hidden lg:block;
+  }
+  .ornaments > div {
+    @apply absolute -z-10 w-48 space-y-2 rounded-lg bg-white p-4 text-[10px] text-navy opacity-20;
+  }
+  .ornaments > div:nth-child(1) {
+    @apply top-8 -left-3 -rotate-8;
+  }
+  .ornaments > div:nth-child(2) {
+    @apply top-12 -right-2 rotate-7;
+  }
+  .ornaments > div:nth-child(3) {
+    @apply bottom-6 left-6 rotate-5;
+  }
+  .ornaments > div:nth-child(4) {
+    @apply bottom-6 right-7 -rotate-6;
+  }
+  .review-stats {
+    @apply flex flex-wrap items-center justify-center gap-y-6 bg-royal/95 py-8 text-center text-white;
+  }
+  .review-stats > div {
+    @apply flex w-1/2 flex-col items-center gap-1 px-2 text-[10px] font-bold tracking-wider uppercase sm:w-auto sm:px-7;
+  }
+  .review-stats > div + div {
+    @apply border-l border-white/30 sm:border-r;
+  }
+  .review-stats strong {
+    @apply font-heading text-4xl leading-tight font-extrabold;
+  }
+  .review-stats a {
+    @apply inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-royal hover:bg-mist sm:mx-7;
+  }
+  .about-page > #testimonials:not(:target),
+  .about-page > #ryan:not(:target):not(:has(:target)),
+  .about-page:has(:target) > .story {
+    display: none;
+  }
+  .about-page .panel {
+    @apply border-white/70 px-6 py-10 sm:p-12;
+    width: min(100% - 2rem, 980px);
+  }
+  .about-page .panel h2 {
+    @apply mb-5;
+  }
+  .about-banner {
+    @apply px-5 py-12 text-center text-white;
+    background: linear-gradient(115deg, #112e468c, #163658aa);
+  }
+  .about-page .about-banner :is(h1, h2) {
+    @apply mt-3 mb-4 text-[clamp(2.25rem,4vw,3.3rem)] text-white;
+  }
+  .about-banner p {
+    @apply mx-auto max-w-2xl text-lg leading-relaxed;
+  }
+  .story .panel p + h2 {
+    @apply mt-9;
+  }
+  .wall {
+    @apply mx-auto max-w-7xl px-4 py-11 text-center;
+  }
+  .wall > p:first-child {
+    @apply justify-center text-navy;
+  }
+  .wall h2 {
+    @apply my-3;
+  }
+  .wall article {
+    @apply flex flex-col rounded-lg border border-slate-100 bg-white p-6 shadow-panel;
+  }
+  .wall article h3 {
+    @apply my-4 flex items-center gap-2 rounded border border-blueprint bg-mist p-2.5 font-sans text-[11px] leading-normal font-bold text-navy;
+  }
+  .wall blockquote {
+    @apply mb-5 grow text-sm leading-relaxed;
+  }
+  .wall strong {
+    @apply border-t border-slate-200 pt-4 text-royal;
+  }
+  .direct {
+    @apply mt-9 grid gap-5 md:grid-cols-3;
+  }
+  .direct article {
+    @apply flex flex-col items-center rounded-lg bg-paper p-4 py-7 shadow-panel;
+  }
+  .direct svg {
+    @apply mb-4 size-12 rounded-full bg-mist p-3 text-royal;
+  }
+  .direct h3 {
+    @apply font-sans text-xs font-bold text-body uppercase;
+  }
+  .direct p {
+    @apply mt-2 mb-5 grow font-heading font-bold text-heading;
+    overflow-wrap: anywhere;
+  }
+  .direct a {
+    @apply rounded bg-royal px-5 py-2.5 font-bold text-white hover:bg-navy;
+  }
+}

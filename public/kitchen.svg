@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none" stroke="#1767aa" stroke-width="1.5" stroke-linejoin="round">
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-opacity=".18" stroke-width=".7"/></pattern>
+ <pattern id="tile" width="42" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H42M0 10H42M21 0V10M0 10V20" stroke-width=".6"/></pattern>
+ <g id="door"><path d="M0 0h53v102H0zM5 5h43v92H5zM44 74v16"/></g>
+ <g id="light" fill="#e0efff"><path d="M0 0v78m-4 0h8v8h-8zM-4 86l-17 25h42L4 86zM-6 112q6 11 12 0"/></g>
+ <g id="seat" fill="#d3e8fd"><path d="M-21 0l-6 63h4l7-63M21 0l6 63h-4L16 0M-22 39h44v3h-44zM-26-6h52v7h-52z"/></g>
+</defs>
+<path fill="url(#grid)" stroke="none" d="M0 0h600v400H0z"/>
+<g stroke-width=".8"><path d="M31 43H569M48 29v309M552 29v309M41 50l14-14M545 50l14-14M22 68v248M15 75l14-14M15 323l14-14M10 68h580M10 316h580M0 339h600"/></g>
+<path fill="#e3f1ff" d="M48 68h504v248H48z"/>
+<path fill="url(#tile)" d="M49 171h502v51H49z"/>
+<use href="#door" x="48" y="68"/><use href="#door" transform="translate(154 68) scale(-1 1)"/>
+<use href="#door" x="154" y="68"/><use href="#door" x="393" y="68"/><use href="#door" transform="translate(499 68) scale(-1 1)"/><use href="#door" x="499" y="68"/>
+<path d="M217 78h166v122H217zM223 84h154v110H223zM300 84v110m-39-110v110m78-110v110M223 139h154M212 200h176v5H212zM48 221h504v6H48zM48 307h504M48 252h504M58 227v80m53-80v80m53-80v80m272-80v80m53-80v80m53-80v80M76 238h17m36 0h17m308 0h17m36 0h17"/>
+<path fill="#c9e2fa" d="M144 256h312v77H144zM151 262h298v65H151zM251 262v65m98-65v65"/>
+<path fill="#f1f8ff" d="M130 248l18-12h304l18 12v8H130zM130 248h340M277 235v-20a12 12 0 0 1 24 0v5h-4v-5a8 8 0 0 0-16 0v20z"/>
+<use href="#seat" x="201" y="276"/><use href="#seat" x="300" y="276"/><use href="#seat" x="399" y="276"/>
+<use href="#light" x="236"/><use href="#light" x="364"/>
+<path d="M81 220l-4-23h28l-4 23zM91 197q-27-3-24-19 20 0 24 19-3-20 7-26 8 16-7 26 11-20 26-15-4 15-26 15M476 220v-30q0-4 9-4v-10h6v10q9 0 9 4v30m5 0v-21h23v21"/>
+</svg>

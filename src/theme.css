@@ -1,0 +1,77 @@
+@import 'tailwindcss' source('./');
+
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roboto Slab';
+  src: url('@fontsource-variable/roboto-slab/files/roboto-slab-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: Inter, Arial, sans-serif;
+  --font-heading: 'Roboto Slab', Georgia, serif;
+  --color-brand: #0973c6;
+  --color-royal: #155bdd;
+  --color-navy: #10264a;
+  --color-heading: #151515;
+  --color-body: #404b5b;
+  --color-mist: #e3edf8;
+  --color-paper: #f7fafe;
+  --color-blueprint: #bedcf5;
+  --radius-panel: 1.125rem;
+  --shadow-panel: 0 10px 36px #10396726;
+  --shadow-button: 0 3px 11px #155bdd52;
+}
+
+@layer base {
+  body {
+    color: var(--color-body);
+    background: var(--color-blueprint);
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(#ffffff47, #ffffff47),
+      url('/blueprint.webp') center / cover;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.16;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 5px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .action {
+    @apply relative isolate inline-flex min-h-11 items-center gap-3 pr-7 text-xs font-extrabold uppercase text-navy;
+  }
+  .action::before {
+    content: '';
+    @apply absolute inset-y-1.5 right-0 left-5 -z-10 bg-mist;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 100%, 0 100%);
+  }
+  .action:is(:hover, :focus-visible)::before {
+    @apply bg-blueprint;
+  }
+}
