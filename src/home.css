@@ -109,7 +109,7 @@
         #0a152435
       ),
       linear-gradient(#14172040, #0c192976),
-      url('/interior.svg') center 51% / cover;
+      url('/kitchen-hero.webp') center 51% / cover;
   }
   .hero h1 {
     @apply max-w-[820px] text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.13] text-white;
@@ -143,12 +143,8 @@
   .showcase {
     @apply relative isolate mt-8 flex min-h-[400px] flex-col justify-between gap-8 overflow-hidden rounded-lg p-4 pb-10 text-left text-white md:min-h-[360px] md:flex-row-reverse md:items-end md:p-7;
   }
-  .showcase img,
-  .service-icon {
+  .showcase img {
     @apply absolute inset-0 -z-20 size-full object-cover;
-  }
-  .service-icon {
-    @apply m-auto size-64 opacity-45;
   }
   .showcase:before {
     content: '';
@@ -193,13 +189,14 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: url('/painting.webp') center bottom / auto 205% no-repeat;
+    background: url('/kitchen-after.webp') center / cover no-repeat;
   }
   .comparison > div:before {
-    background-position: center top;
+    background-image: url('/kitchen-before.webp');
   }
   .comparison {
-    aspect-ratio: 1.8;
+    aspect-ratio: 1.15;
+    max-height: 620px;
     width: 100%;
   }
   @media (width>=64rem) {
@@ -253,18 +250,17 @@
     content: '';
     position: absolute;
     inset: 0;
-    z-index: -2;
-    background: url('/blueprint.webp') center/cover;
-    opacity: 0.15;
-  }
-  .steps button:nth-child(even) {
-    @apply bg-[#285581];
+    z-index: -1;
+    background: linear-gradient(#06152470, #061524ab);
   }
   .steps button[aria-expanded='true'] {
     @apply justify-center bg-[#103a64] p-6 text-center md:flex-[4];
   }
-  .steps button > svg {
-    @apply absolute -right-4 -bottom-5 -z-10 size-28 opacity-15 md:size-40;
+  .steps button > img {
+    @apply absolute inset-0 -z-20 size-full object-cover;
+  }
+  .steps button[aria-expanded='true']:before {
+    background: linear-gradient(#06152466, #061524d9);
   }
   .steps b {
     @apply font-heading text-2xl text-blueprint;
@@ -325,6 +321,9 @@
   }
   .estimate label {
     @apply grid gap-1 text-[11px] font-bold tracking-wide uppercase;
+  }
+  .estimate :is(input, textarea, select):user-invalid {
+    @apply border-red-600 ring-1 ring-red-600;
   }
   .estimate :is(input, textarea, select) {
     @apply w-full min-w-0 rounded border border-slate-300 bg-white p-2.5 text-base font-normal tracking-normal normal-case sm:text-sm;

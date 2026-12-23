@@ -3,20 +3,11 @@ import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
-  Bath,
-  BedDouble,
   CheckCircle,
   ChevronsLeftRight,
   Clock,
   ClipboardList,
-  Hammer,
-  House,
-  Layers,
   MapPin,
-  PaintRoller,
-  Ruler,
-  Shield,
-  Wrench,
 } from 'lucide-react'
 import { services, steps, socials } from './data/home'
 import { reviews } from './data/reviews'
@@ -35,12 +26,10 @@ export function Hero() {
         Serving Chicago &amp; the suburbs since {business.since}
       </div>
       <EstimateLink />
-      <small className="photo-label">Project photo [TO CONFIRM]</small>
     </section>
   )
 }
 
-const icons = [House, Bath, BedDouble, Layers, PaintRoller, Wrench]
 export function Showcase({
   initial,
   choose,
@@ -60,7 +49,6 @@ export function Showcase({
     return () => media.removeEventListener('change', update)
   }, [])
   const service = services[index]!
-  const Icon = icons[index]!
   return (
     <section id="services" className="panel">
       <Eyebrow>What We Do</Eyebrow>
@@ -79,12 +67,7 @@ export function Showcase({
           ][index],
         }}
       >
-        {index === 0 ? (
-          <img src="/interior.svg" alt="" />
-        ) : (
-          <Icon className="service-icon" strokeWidth={0.6} />
-        )}
-        <small className="photo-label">{service.tab} photo [TO CONFIRM]</small>
+        <img src={`/${service.id}-showcase.webp`} alt="" />
         <div
           role="tablist"
           aria-label="Services"
@@ -132,8 +115,13 @@ export function Showcase({
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <div onClick={() => choose(service.title)}>
-            <EstimateLink />
+          <div className="flex flex-wrap items-center gap-4">
+            <div onClick={() => choose(service.title)}>
+              <EstimateLink />
+            </div>
+            <a className="text-sm font-bold underline underline-offset-4" href={service.path}>
+              View service details
+            </a>
           </div>
         </div>
       </div>
@@ -141,7 +129,7 @@ export function Showcase({
   )
 }
 
-const proofs = [
+export const proofs = [
   [
     Clock,
     'Serving since ' + business.since,
@@ -159,11 +147,12 @@ export function Why() {
       <div
         className="comparison"
         role="group"
-        aria-label="Room painting before and after"
+        aria-label="Kitchen remodel concept, before and after"
       >
         <div style={{ clipPath: 'inset(0 ' + (100 - value) + '% 0 0)' }} />
         <span>Before</span>
         <span>After</span>
+        <small className="photo-label">Kitchen design concept</small>
         <i style={{ left: value + '%' }}>
           <ChevronsLeftRight />
         </i>
@@ -171,7 +160,7 @@ export function Why() {
           type="range"
           min="0"
           max="100"
-          aria-label="Show more of the room before painting"
+          aria-label="Show more of the kitchen before remodeling"
           aria-valuetext={value + '% before'}
           value={value}
           onChange={(e) => set(Number(e.target.value))}
@@ -202,7 +191,7 @@ export function Why() {
   )
 }
 
-const tools = [Ruler, ClipboardList, Shield, Hammer, CheckCircle]
+const stepPhotos = ['inspection', 'estimate', 'protection', 'installation', 'walkthrough']
 export function Process() {
   const [active, set] = useState(0)
   return (
@@ -212,14 +201,13 @@ export function Process() {
       <p>See what happens from the first visit to the final walkthrough.</p>
       <div className="steps">
         {steps.map(([title, body], i) => {
-          const Icon = tools[i]!
           return (
             <button
               key={title}
               aria-expanded={active === i}
               onClick={() => set(i)}
             >
-              <Icon aria-hidden="true" />
+              <img src={`/${stepPhotos[i]}.webp`} alt="" loading="lazy" />
               <b>{i + 1}</b>
               <strong>{title}</strong>
               {active === i && <span>{body}</span>}

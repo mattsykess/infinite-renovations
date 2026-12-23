@@ -12,7 +12,7 @@ await build({
   },
 })
 const { render } = await import('./node_modules/.cache/home-ssr/render.mjs')
-for await (const file of glob('**/index.html', { cwd: 'dist' })) {
+for await (const file of glob(['**/index.html', '404.html'], { cwd: 'dist' })) {
   const path = '/' + file.replaceAll('\\', '/').replace('index.html', '')
   const template = await readFile('dist/' + file, 'utf8')
   const content = render(path)

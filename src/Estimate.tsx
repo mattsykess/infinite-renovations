@@ -1,14 +1,26 @@
-import { useState, type SubmitEvent } from 'react'
+import { useEffect, useState, type SubmitEvent } from 'react'
 import { Action } from './ui/Primitives'
 import { useLocation } from 'react-router-dom'
 import { areas } from './data/areas'
 import { services } from './data/home'
 import { business, callUrl } from './data/business'
 
+export function useEstimateService() {
+  const { search } = useLocation()
+  const [service, choose] = useState('')
+  useEffect(() => {
+    const id = new URLSearchParams(search).get('service')
+    choose(services.find((s) => s.id === id)?.title ?? '')
+  }, [search])
+  return { service, choose }
+}
+
 export function Estimate({
   service,
   choose,
+  contact = false,
 }: {
+  contact?: boolean
   service: string
   choose: (value: string) => void
 }) {
@@ -38,11 +50,16 @@ export function Estimate({
   }
   return (
     <section id="estimate" className="panel">
-      <h2>Ready to Start Your Project?</h2>
-      <p>Request a free estimate. We’ll reply within one business day.</p>
+      <h2>{contact ? 'Tell Us About Your Remodel' : 'Ready to Start Your Project?'}</h2>
+      <p>
+        {contact
+          ? 'Tell us which room you’re updating and when you’d like to start. We’ll follow up within one business day to discuss your free estimate.'
+          : 'Request a free estimate. We’ll reply within one business day.'}
+      </p>
       <form
         method="post"
         action="/api/estimate"
+        className={contact ? 'mx-auto max-w-4xl' : undefined}
         encType="multipart/form-data"
         onSubmit={submit}
         onChange={() => {
@@ -57,7 +74,8 @@ export function Estimate({
               autoComplete="name"
               required
               maxLength={120}
-              pattern=".*\S.*"
+              pattern=".*\p{L}.*"
+              title="Enter your name using letters."
               placeholder="John Smith"
             />
           </label>
@@ -85,6 +103,8 @@ export function Estimate({
             <input
               name="email"
               type="email"
+              pattern=".+@.+\..+"
+              title="Enter an email like name@example.com."
               maxLength={254}
               autoComplete="email"
               placeholder="john@example.com"
@@ -169,6 +189,11 @@ export function Estimate({
             </span>
           </div>
         </fieldset>
+        {contact && (
+          <p className="mt-4 text-left text-xs">
+            By submitting this form, you agree that Infinite Renovations may contact you about this project.
+          </p>
+        )}
       </form>
     </section>
   )

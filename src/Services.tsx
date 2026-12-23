@@ -1,7 +1,8 @@
 ﻿import { CircleCheck } from 'lucide-react'
 import { EstimateLink } from './Layout'
 import { Eyebrow } from './ui/Primitives'
-import { projectBenefits, serviceDetails } from './data/serviceDetails'
+import { services } from './data/home'
+import { projectBenefits, serviceDetails, servicePages } from './data/serviceDetails'
 
 function Check() {
   return (
@@ -12,30 +13,35 @@ function Check() {
   )
 }
 
-export function Services() {
+export function Services({ service }: { service?: (typeof services)[number] }) {
+  const page = service && servicePages[service.id]
   return (
     <div className="mx-auto max-w-[1080px] space-y-10 px-4 py-8 sm:px-7">
-      <h1 className="sr-only">Interior Remodeling Services</h1>
       <section className="grid gap-7 rounded-panel bg-paper/95 p-5 shadow-panel sm:p-8 lg:grid-cols-2 lg:gap-10">
-        <figure className="relative aspect-[4/3] overflow-hidden bg-mist">
+        <figure className="relative aspect-[4/3] overflow-hidden rounded-lg bg-mist lg:aspect-auto lg:min-h-80">
           <img
-            className="size-full object-cover"
-            src="/kitchen.svg"
-            alt="Kitchen plan with an island and pendant lights"
+            className="absolute inset-0 size-full object-cover"
+            src={service ? `/${service.id}-showcase.webp` : '/open-kitchen.webp'}
+            alt={page?.alt ?? 'Open kitchen with a marble island, pendant lights and pale wood flooring'}
           />
-          <figcaption className="photo-label">
-            Kitchen photo [TO CONFIRM]
-          </figcaption>
         </figure>
         <div>
-          <p>
+          {service && (
+            <a href="/services/" className="text-xs font-bold text-brand underline underline-offset-4">
+              All services
+            </a>
+          )}
+          <h1 className="mt-2 mb-4 leading-tight">{service?.title ?? 'Interior Remodeling Services'}</h1>
+          <p>{page?.intro ?? `
             Transform the interior of your home with Infinite Renovations.
             Whether you’re finishing an unused basement, updating a dated
             kitchen or refreshing a bathroom, our team handles the details from
             demolition to the final walkthrough.
-          </p>
+          `}</p>
           <div className="my-5 space-y-2 text-[13px] leading-snug text-heading">
-            {Object.entries(serviceDetails).map(([id, description]) => (
+            {page ? page.items.map((item) => (
+              <p key={item} className="flex gap-2"><Check />{item}</p>
+            )) : services.map(({ id, path }) => (
               <section
                 key={id}
                 id={id}
@@ -44,7 +50,7 @@ export function Services() {
               >
                 <Check />
                 <h2 className="font-sans text-[13px] leading-snug font-normal">
-                  {description}
+                  <a href={path} className="text-brand underline underline-offset-2">{serviceDetails[id]}</a>
                 </h2>
               </section>
             ))}

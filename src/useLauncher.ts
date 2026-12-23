@@ -20,6 +20,7 @@ function dock({ x, y }: Point): Point {
 }
 
 export function useLauncher() {
+  const [restored, setRestored] = useState(false)
   const [position, set] = useState<Point | null>(null)
   const drag = useRef<{ id: number; start: Point; origin: Point } | null>(null)
   const moved = useRef(false)
@@ -40,6 +41,7 @@ export function useLauncher() {
     } catch {
       /* Use default position */
     }
+    setRestored(true)
     const resize = () => set((p) => p && { ...p })
     window.addEventListener('resize', resize)
     return () => window.removeEventListener('resize', resize)
@@ -49,6 +51,8 @@ export function useLauncher() {
     return { x: clamp((x - 12) / max.x, 1), y: clamp((y - 12) / max.y, 1) }
   }
   const handlers: ButtonHTMLAttributes<HTMLButtonElement> = {
+    // Keep the prerendered button out of view until its saved position is known.
+    hidden: !restored,
     onPointerDown(e) {
       if (!e.isPrimary || e.button !== 0) return
       moved.current = false

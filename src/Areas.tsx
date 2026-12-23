@@ -84,7 +84,7 @@ export function Areas() {
               </p>
               <Action
                 icon="message"
-                href={'/?city=' + encodeURIComponent(city) + '#estimate'}
+                href={'/contact/?city=' + encodeURIComponent(city) + '#estimate'}
               >
                 Discuss your project
               </Action>

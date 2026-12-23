@@ -3,3 +3,13 @@ dist/
 .env*
 !.env.example
 *.log
+# Development screenshots
+/preview/
+
+# Deployment configuration
+.vercel/
+.netlify/
+
+# Operating system files
+.DS_Store
+Thumbs.db

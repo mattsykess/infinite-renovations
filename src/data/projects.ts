@@ -30,8 +30,8 @@ export const projects: readonly Project[] = [
       'A full kitchen renovation with custom cabinetry, quartz countertops, new flooring and recessed lighting.',
     photos: [
       {
-        src: '/interior.svg',
-        alt: 'Illustration of a kitchen with an island. Project photo pending.',
+        src: '/barrington-kitchen.png',
+        alt: 'Barrington kitchen with navy cabinets, white countertops, patterned tile flooring and wood shelving.',
       },
     ],
     highlights: [

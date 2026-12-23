@@ -20,13 +20,13 @@ const about = [
 ]
 const serviceLinks = [2, 1, 0, 4, 3, 5].map((i) => [
   services[i]!.title,
-  '/services/#' + services[i]!.id,
+  services[i]!.path,
 ])
 const company = [
   ['About Us', '/about/'],
   ['Completed Work', '/completed-work/'],
   ['Service Areas', '/service-areas/'],
-  ['Contact Us', '/#estimate'],
+  ['Contact Us', '/contact/'],
 ]
 
 function Dropdown({
@@ -115,8 +115,13 @@ function Dropdown({
 }
 
 export function EstimateLink() {
+  const { pathname } = useLocation()
+  const service = services.find((s) => s.path === pathname)
+  const target = service
+    ? `/contact/?service=${service.id}#estimate`
+    : pathname === '/' ? '/#estimate' : '/contact/#estimate'
   return (
-    <Action icon="estimate" href="/#estimate">
+    <Action icon="estimate" href={target}>
       Get a free estimate
     </Action>
   )
@@ -190,7 +195,9 @@ export function Header() {
           >
             Service Areas
           </a>
-          <a href="/#estimate">Contact</a>
+          <a href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>
+            Contact
+          </a>
         </nav>
         <Action icon="phone" href={callUrl}>
           {b.phone}

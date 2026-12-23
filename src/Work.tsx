@@ -20,9 +20,6 @@ function Gallery({ project }: { project: Project }) {
           Featured
         </span>
       )}
-      {photo.src === '/interior.svg' && (
-        <small className="photo-label">Project photo [TO CONFIRM]</small>
-      )}
       {photos.length > 1 && (
         <>
           <span
@@ -159,6 +156,13 @@ export function Work() {
         {detail &&
           ('photos' in detail ? (
             <>
+              {detail.photos.length === 1 && (
+                <img
+                  className="mb-4 w-full rounded-lg"
+                  src={detail.photos[0]!.src}
+                  alt={detail.photos[0]!.alt}
+                />
+              )}
               <p>
                 {detail.location} · {detail.year}
               </p>

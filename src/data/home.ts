@@ -1,12 +1,14 @@
 ﻿export const services = [
   {
     id: 'kitchen',
+    path: '/services/kitchen-remodeling/',
     title: 'Kitchen Remodeling',
     tab: 'Kitchen',
     features: ['Cabinets', 'Countertops', 'Backsplashes', 'Kitchen Islands'],
   },
   {
     id: 'bathroom',
+    path: '/services/bathroom-remodeling/',
     title: 'Bathroom Remodeling',
     tab: 'Bathroom',
     features: [
@@ -18,24 +20,28 @@
   },
   {
     id: 'basement',
+    path: '/services/basement-finishing/',
     title: 'Basement Finishing',
     tab: 'Basement',
     features: ['Family Rooms', 'Home Offices', 'Storage', 'Flooring'],
   },
   {
     id: 'flooring',
+    path: '/services/flooring/',
     title: 'Flooring',
     tab: 'Flooring',
     features: ['Wood', 'Tile', 'Vinyl', 'Trim'],
   },
   {
     id: 'painting',
+    path: '/services/painting/',
     title: 'Painting',
     tab: 'Painting',
     features: ['Walls', 'Ceilings', 'Doors', 'Trim'],
   },
   {
     id: 'repairs',
+    path: '/services/home-repairs/',
     title: 'Home Repairs',
     tab: 'Home Repairs',
     features: ['Drywall', 'Doors', 'Carpentry', 'Fixtures'],
@@ -48,7 +54,7 @@ export const steps = [
     'We visit your home to see the space, take measurements and discuss your plans.',
   ],
   [
-    'Transparent Estimate [TO CONFIRM]',
+    'Transparent Estimate',
     'Review the work, materials and timing in your free estimate.',
   ],
   [
