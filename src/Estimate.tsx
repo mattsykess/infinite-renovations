@@ -5,6 +5,43 @@ import { areas } from './data/areas'
 import { services } from './data/home'
 import { business, callUrl } from './data/business'
 
+function inputError(input: HTMLInputElement) {
+  const value = input.value.trim()
+  switch (input.name) {
+    case 'name':
+      if (!value) return 'Please enter your name, for example, Jordan Lee.'
+      if (!/\p{L}/u.test(value)) return 'Your name needs at least one letter. Try Jordan Lee.'
+      break
+    case 'phone': {
+      if (!value) return 'Please enter a phone number where we can reach you.'
+      const digits = value.replace(/\D/g, '')
+      if (digits.length < 10) return 'This number is too short. Include the area code, like (847) 555-1234.'
+      if (!/^1?\d{10}$/.test(digits)) return 'Use 10 digits, with an optional 1 at the start. Leave out extensions.'
+      if (!/^(?:1[ -]?)?(?:\(\d{3}\)|\d{3})[ -]?\d{3}[ -]?\d{4}$/.test(value))
+        return 'Check the spacing and punctuation. Try 847-555-1234.'
+      break
+    }
+    case 'email':
+      if (!value) break
+      if (!value.includes('@')) return 'Your email is missing @. Try jordan@example.com.'
+      if (input.validity.typeMismatch || !/.+@.+\..+/.test(value) || value.includes('..'))
+        return 'Check the address on both sides of @. Try jordan@example.com.'
+      break
+    case 'city':
+      if (value && !/\p{L}/u.test(value)) return 'Enter a city name, like Schaumburg, or leave this field blank.'
+      break
+    case 'photo': {
+      const file = input.files?.[0]
+      if (!file) break
+      if (!file.size) return 'This file is empty. Choose another photo.'
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
+        return 'This file type isn’t supported. Choose a JPEG, PNG or WebP photo.'
+      if (file.size > 3000000) return 'This photo is too large. Resize it or choose a photo up to 3 MB.'
+    }
+  }
+  return ''
+}
+
 export function useEstimateService() {
   const { search } = useLocation()
   const [service, choose] = useState('')
@@ -25,6 +62,29 @@ export function Estimate({
   choose: (value: string) => void
 }) {
   const city = new URLSearchParams(useLocation().search).get('city') ?? ''
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  function validate(input: HTMLInputElement) {
+    const message = inputError(input)
+    setErrors((prev) => ({ ...prev, [input.name]: message }))
+  }
+  function field(name: string) {
+    return {
+      name,
+      'aria-invalid': errors[name] ? true : undefined,
+      'aria-describedby': errors[name] ? name + '-error' : undefined,
+      onBlur: (e: React.FocusEvent<HTMLInputElement>) => validate(e.currentTarget),
+      onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (errors[name] || name === 'photo') validate(e.currentTarget)
+      },
+    }
+  }
+  function hint(name: string) {
+    return errors[name] && (
+      <span className="field-error" role="alert" id={name + '-error'}>
+        {errors[name]}
+      </span>
+    )
+  }
   const [state, set] = useState<'idle' | 'pending' | 'success' | 'error'>(
     'idle',
   )
@@ -32,6 +92,20 @@ export function Estimate({
     e.preventDefault()
     if (state === 'pending') return
     const form = e.currentTarget
+    const messages: Record<string, string> = {}
+    let first: HTMLInputElement | undefined
+    for (const input of form.querySelectorAll('input')) {
+      const message = inputError(input)
+      if (message) {
+        messages[input.name] = message
+        first ??= input
+      }
+    }
+    setErrors(messages)
+    if (first) {
+      first.focus()
+      return
+    }
     const data = new FormData(form)
     set('pending')
     try {
@@ -57,6 +131,7 @@ export function Estimate({
           : 'Request a free estimate. We’ll reply within one business day.'}
       </p>
       <form
+        noValidate
         method="post"
         action="/api/estimate"
         className={contact ? 'mx-auto max-w-4xl' : undefined}
@@ -70,45 +145,46 @@ export function Estimate({
           <label>
             Full name *
             <input
-              name="name"
+              {...field('name')}
               autoComplete="name"
               required
               maxLength={120}
-              pattern=".*\p{L}.*"
-              title="Enter your name using letters."
               placeholder="John Smith"
             />
+            {hint('name')}
           </label>
           <label>
             Phone *
             <input
-              name="phone"
+              {...field('phone')}
               autoComplete="tel"
               type="tel"
+              onInput={(event) => {
+                const input = event.currentTarget
+                const raw = input.value
+                const allowed = raw.replace(/[^0-9() -]/g, '')
+                if (allowed === raw) return
+                const cursor = raw.slice(0, input.selectionStart ?? raw.length)
+                  .replace(/[^0-9() -]/g, '').length
+                input.value = allowed
+                input.setSelectionRange(cursor, cursor)
+              }}
               required
               maxLength={30}
               placeholder="(847) 555-1234"
-              onChange={(e) => {
-                e.target.setCustomValidity(
-                  /^1?\d{10}$/.test(e.target.value.replace(/\D/g, '')) &&
-                    /^[0-9()+ .-]+$/.test(e.target.value)
-                    ? ''
-                    : 'Enter a 10-digit phone number.',
-                )
-              }}
             />
+            {hint('phone')}
           </label>
           <label>
             Email
             <input
-              name="email"
+              {...field('email')}
               type="email"
-              pattern=".+@.+\..+"
-              title="Enter an email like name@example.com."
               maxLength={254}
               autoComplete="email"
               placeholder="john@example.com"
             />
+            {hint('email')}
           </label>
           <label>
             Service needed
@@ -126,13 +202,14 @@ export function Estimate({
           <label className="col-span-full">
             City
             <input
-              name="city"
+              {...field('city')}
               defaultValue={areas.includes(city) ? city : ''}
               list="cities"
               autoComplete="address-level2"
               maxLength={100}
               placeholder="Enter your city or area"
             />
+            {hint('city')}
           </label>
           <datalist id="cities">
             {areas.map((city) => (
@@ -151,22 +228,11 @@ export function Estimate({
           <label className="col-span-full">
             Project photo (optional · JPEG, PNG or WebP up to 3 MB)
             <input
-              name="photo"
+              {...field('photo')}
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              onChange={(e) => {
-                const file = e.target.files?.[0]
-                e.target.setCustomValidity(
-                  file &&
-                    (file.size > 3000000 ||
-                      !['image/jpeg', 'image/png', 'image/webp'].includes(
-                        file.type,
-                      ))
-                    ? 'Choose a JPEG, PNG or WebP up to 3 MB.'
-                    : '',
-                )
-              }}
             />
+            {hint('photo')}
           </label>
           <div className="col-span-full mt-2 flex flex-wrap items-center gap-5">
             <div>

@@ -78,8 +78,8 @@ export default async function estimate(
         content: file.toString('base64'),
       })
     }
-    const { RESEND_API_KEY, ESTIMATE_FROM, ESTIMATE_TO } = process.env
-    if (!RESEND_API_KEY || !ESTIMATE_FROM || !ESTIMATE_TO) return finish(503)
+    const { RESEND_API_KEY, ESTIMATE_FROM } = process.env
+    if (!RESEND_API_KEY || !ESTIMATE_FROM) return finish(503)
     sending = true
     const result = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -90,7 +90,7 @@ export default async function estimate(
       },
       body: JSON.stringify({
         from: ESTIMATE_FROM,
-        to: [ESTIMATE_TO],
+        to: [business.email],
         subject: business.name + ' | Free estimate request',
         text: [
           'Name: ' + name,

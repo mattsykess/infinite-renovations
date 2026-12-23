@@ -320,9 +320,15 @@
     @apply mt-8 grid gap-4 text-left sm:grid-cols-2;
   }
   .estimate label {
-    @apply grid gap-1 text-[11px] font-bold tracking-wide uppercase;
+    @apply grid content-start gap-1 text-[11px] font-bold tracking-wide uppercase;
   }
-  .estimate :is(input, textarea, select):user-invalid {
+  .estimate .field-error {
+    @apply text-sm font-medium tracking-normal text-red-800 normal-case;
+  }
+  :is(.dark, .contrast) .estimate .field-error {
+    @apply text-red-200;
+  }
+  .estimate input[aria-invalid='true'] {
     @apply border-red-600 ring-1 ring-red-600;
   }
   .estimate :is(input, textarea, select) {
