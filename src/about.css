@@ -10,8 +10,8 @@
     @apply relative isolate overflow-hidden px-6 py-16 text-center text-white md:py-24;
     background: linear-gradient(125deg, #091e56, #0976ce 60%, #1894ff);
   }
-  .review-intro > p:first-of-type {
-    @apply justify-center text-blue-100;
+  .review-intro > div:first-of-type + div {
+    @apply flex justify-center;
   }
   .about-page .review-intro h1 {
     @apply mt-4 text-[clamp(2rem,3.4vw,3rem)] text-white drop-shadow-md;
@@ -49,9 +49,9 @@
   .review-stats a {
     @apply inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-royal hover:bg-mist sm:mx-7;
   }
-  .about-page > #testimonials:not(:target),
-  .about-page > #ryan:not(:target):not(:has(:target)),
-  .about-page:has(:target) > .story {
+  html[data-about-view="story"] .about-page > :is(#testimonials, #ryan),
+  html[data-about-view="testimonials"] .about-page > :is(.story, #ryan),
+  html[data-about-view="ryan"] .about-page > :is(.story, #testimonials) {
     display: none;
   }
   .about-page .panel {

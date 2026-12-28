@@ -34,6 +34,10 @@ add_filter('pre_get_document_title', function ($title) {
 
 add_action('wp_head', function () {
     $route = ir_route();
+    if ($route === 'about') {
+        echo '<script>function setAboutView(){const hash=window.location.hash;document.documentElement.dataset.aboutView=hash==="#testimonials"?"testimonials":hash==="#ryan"||hash==="#reach"?"ryan":"story"}setAboutView();window.addEventListener("hashchange",setAboutView)</script>' . "\n";
+        echo '<style>html[data-about-view="story"] .about-page > :is(#testimonials,#ryan),html[data-about-view="testimonials"] .about-page > :is(.story,#ryan),html[data-about-view="ryan"] .about-page > :is(.story,#testimonials){display:none}</style>' . "\n";
+    }
     if ($route !== null && !defined('WPSEO_VERSION') && !defined('RANK_MATH_VERSION')) {
         $description = ir_pages()[$route]['description'] ?? '';
         if ($description) echo '<meta name="description" content="' . esc_attr($description) . '">' . "\n";

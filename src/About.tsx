@@ -1,7 +1,5 @@
 import { asset } from './site'
 import {GoogleMark} from './ui/Primitives'
-import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
 import {
   CalendarCheck,
   CircleCheck,
@@ -167,7 +165,9 @@ function ReviewIntro() {
             </div>
           ))}
         </div>
-        <Eyebrow>About / Testimonials</Eyebrow>
+        <div className="[&>p]:!text-white">
+          <Eyebrow>About / Testimonials</Eyebrow>
+        </div>
         <h1>What Our Customers Say</h1>
         <div className="my-4 text-2xl drop-shadow-md">
           <Stars />
@@ -347,11 +347,6 @@ function Ryan() {
 }
 
 export function About() {
-  const { hash } = useLocation()
-  useEffect(() => {
-    if (hash === '#reach') document.getElementById('reach')?.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [hash])
   return (
     <div className="about-page">
       <Story />
