@@ -34,6 +34,7 @@ add_filter('pre_get_document_title', function ($title) {
 
 add_action('wp_head', function () {
     $route = ir_route();
+    echo '<script src="' . esc_url(get_template_directory_uri() . '/static/scroll-restore.js') . '"></script>' . "\n";
     if ($route === 'about') {
         echo '<script>function setAboutView(){const hash=window.location.hash;document.documentElement.dataset.aboutView=hash==="#testimonials"?"testimonials":hash==="#ryan"||hash==="#reach"?"ryan":"story"}setAboutView();window.addEventListener("hashchange",setAboutView)</script>' . "\n";
         echo '<style>html[data-about-view="story"] .about-page > :is(#testimonials,#ryan),html[data-about-view="testimonials"] .about-page > :is(.story,#ryan),html[data-about-view="ryan"] .about-page > :is(.story,#testimonials){display:none}</style>' . "\n";

@@ -262,9 +262,16 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <p className="bg-royal py-3 text-center text-xs text-white">
-        © {new Date().getFullYear()} {b.name}. All rights reserved.
-      </p>
+      <div className="bg-royal px-4 py-3 text-xs font-semibold text-white">
+        <div className="mx-auto flex max-w-[1350px] flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p>
+            No Hassle - 100% Satisfaction Guarantee!&nbsp;&nbsp; © {new Date().getFullYear()} {b.name}. All rights reserved.
+          </p>
+          <a className="underline underline-offset-2" href="/privacy-policy/">
+            Privacy Policy &amp; SMS Terms
+          </a>
+        </div>
+      </div>
     </footer>
   )
 }

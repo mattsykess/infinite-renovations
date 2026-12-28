@@ -303,7 +303,7 @@ html.contrast {
     .review-intro,
     .review-stats,
     .steps button,
-    footer > p,
+    footer > .bg-royal,
     .controls button
   ) {
   background: black !important;
@@ -317,7 +317,7 @@ html.contrast {
     .strip,
     .review-intro,
     .review-stats,
-    footer > p
+    footer > .bg-royal
   ) {
   color: white !important;
 }
