@@ -1,5 +1,6 @@
+import { asset } from './site'
 import { Action, GoogleMark } from './ui/Primitives'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -67,7 +68,7 @@ export function Showcase({
           ][index],
         }}
       >
-        <img src={`/${service.id}-showcase.webp`} alt="" />
+        <img src={asset(`/${service.id}-showcase.webp`)} alt="" />
         <div
           role="tablist"
           aria-label="Services"
@@ -194,23 +195,56 @@ export function Why() {
 const stepPhotos = ['inspection', 'estimate', 'protection', 'installation', 'walkthrough']
 export function Process() {
   const [active, set] = useState(0)
+  const [visible, setVisible] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [restart, setRestart] = useState(0)
+  const cards = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(Boolean(entry?.isIntersecting))
+    })
+    observer.observe(cards.current!)
+    const visibility = () => setHidden(document.hidden)
+    visibility()
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', visibility)
+    }
+  }, [])
   return (
     <section className="panel">
       <Eyebrow>How It Works</Eyebrow>
       <h2>Simple. Transparent. Done Right.</h2>
       <p>See what happens from the first visit to the final walkthrough.</p>
-      <div className="steps">
+      <p className="mt-5 text-left text-sm font-semibold">
+        Step {active + 1} of {steps.length}
+      </p>
+      <div className="steps" ref={cards} data-paused={hidden || !visible}>
         {steps.map(([title, body], i) => {
           return (
             <button
               key={title}
               aria-expanded={active === i}
-              onClick={() => set(i)}
+              onClick={() => {
+                set(i)
+                setRestart((value) => value + 1)
+              }}
             >
-              <img src={`/${stepPhotos[i]}.webp`} alt="" loading="lazy" />
+              <img src={asset(`/${stepPhotos[i]}.webp`)} alt="" loading="lazy" />
               <b>{i + 1}</b>
               <strong>{title}</strong>
-              {active === i && <span>{body}</span>}
+              {active === i && (
+                <>
+                  <span>{body}</span>
+                  <i
+                    key={restart}
+                    className="step-progress"
+                    aria-hidden="true"
+                    onAnimationEnd={() => set((current) => (current + 1) % steps.length)}
+                  />
+                </>
+              )}
             </button>
           )
         })}

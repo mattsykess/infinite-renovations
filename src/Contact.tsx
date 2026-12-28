@@ -1,3 +1,4 @@
+import { asset } from './site'
 import { useState } from 'react'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { business, callUrl } from './data/business'
@@ -29,7 +30,7 @@ function LocationPanel() {
           <a href="/service-areas/">
             <img
               className="size-full object-cover"
-              src="/maps/chicagoland.png"
+              src={asset('/maps/chicagoland.png')}
               alt="View our Chicagoland service areas"
               loading="lazy"
             />
@@ -75,7 +76,7 @@ export function Contact() {
         </div>
         <img
           className="aspect-[3/2] w-full rounded-panel border-8 border-white/60 object-cover shadow-panel"
-          src="/open-kitchen.webp"
+          src={asset('/open-kitchen.webp')}
           alt="Open kitchen with pendant lights and a wide island overlooking the family room"
         />
       </section>

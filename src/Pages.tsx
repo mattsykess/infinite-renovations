@@ -9,8 +9,10 @@ import { Work } from './Work'
 import { Accessibility } from './Accessibility'
 import { About } from './About'
 import { Contact } from './Contact'
+import { Privacy } from './Privacy'
 import { House } from 'lucide-react'
 import { Action } from './ui/Primitives'
+import { nativeContent, pageContent } from './site'
 
 function NotFound() {
   return (
@@ -58,20 +60,28 @@ export function Pages() {
     <>
       <Accessibility />
       <Header />
-      <main id="main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about/" element={<About />} />
-          <Route path="/contact/" element={<Contact />} />
-          <Route path="/services/" element={<Services />} />
-          {services.map((service) => (
-            <Route key={service.id} path={service.path} element={<Services service={service} />} />
-          ))}
-          <Route path="/completed-work/" element={<Work />} />
-          <Route path="/service-areas/" element={<Areas />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
+      {nativeContent !== undefined ? (
+        <main id="main" data-native="" dangerouslySetInnerHTML={{ __html: nativeContent }} />
+      ) : (
+        <main id="main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about/" element={<About />} />
+            <Route path="/contact/" element={<Contact />} />
+            <Route path="/privacy-policy/" element={<Privacy />} />
+            <Route path="/services/" element={<Services />} />
+            {services.map((service) => (
+              <Route key={service.id} path={service.path} element={<Services service={service} />} />
+            ))}
+            <Route path="/completed-work/" element={<Work />} />
+            <Route path="/service-areas/" element={<Areas />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          {pageContent && (
+            <div id="wp-page-content" className="panel text-left" dangerouslySetInnerHTML={{ __html: pageContent }} />
+          )}
+        </main>
+      )}
       <Footer />
     </>
   )

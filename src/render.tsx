@@ -1,4 +1,4 @@
-﻿import { renderToString } from 'react-dom/server'
+import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { Pages } from './Pages'
 

@@ -1,3 +1,4 @@
+import { asset } from './site'
 import {GoogleMark} from './ui/Primitives'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
@@ -68,7 +69,7 @@ function Story() {
         </div>
         <img
           className="mx-auto w-full max-w-80 rounded-xl"
-          src="/ryan-owner.png"
+          src={asset('/ryan-owner.png')}
           alt="Ryan, owner of Infinite Renovations"
         />
       </section>
@@ -183,12 +184,8 @@ function ReviewIntro() {
           <span>Average of featured reviews</span>
         </div>
         <div>
-          <strong>100+</strong>
-          <span>
-            Reviews across platforms
-            <br />
-            [TO CONFIRM]
-          </span>
+          <strong>{testimonials.length}</strong>
+          <span>Featured reviews</span>
         </div>
         <a
           href="https://www.google.com/maps/place/?q=place_id:ChIJNem-zV8ND4gRe1vpOavTGGw"
@@ -260,7 +257,7 @@ function Ryan() {
       <div className="about-banner">
         <img
           className="mx-auto mb-5 size-28 rounded-full border-4 border-blueprint"
-          src="/ryan-owner.png"
+          src={asset('/ryan-owner.png')}
           alt="Ryan"
         />
         <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 py-1 text-xs font-bold uppercase">
@@ -327,7 +324,7 @@ function Ryan() {
           <figcaption className="flex items-center gap-3">
             <img
               className="size-10 rounded-full"
-              src="/ryan-owner.png"
+              src={asset('/ryan-owner.png')}
               alt=""
             />
             <div>

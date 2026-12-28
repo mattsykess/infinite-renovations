@@ -1,4 +1,5 @@
-﻿import { Clock, House, ClipboardCheck, MapPin } from 'lucide-react'
+import { asset } from './site'
+import { Clock, House, ClipboardCheck, MapPin } from 'lucide-react'
 import { areas } from './data/areas'
 import { business, callUrl } from './data/business'
 import { EstimateLink } from './Layout'
@@ -29,7 +30,7 @@ export function Areas() {
         </div>
         <figure className="rounded-panel border border-white bg-white/40 p-2 shadow-panel sm:p-3">
           <img
-            src="/maps/chicagoland.png"
+            src={asset('/maps/chicagoland.png')}
             alt="Illustration of the Chicago skyline and suburban map markers"
             width="1408"
             height="768"
@@ -58,7 +59,7 @@ export function Areas() {
           Based in Schaumburg, we help homeowners plan interior renovations
           across Chicagoland.
         </p>
-        <p className="mb-7 text-xs">Community coverage [TO CONFIRM]</p>
+        <p className="mb-7 text-xs">Call to confirm availability at your address.</p>
         <div className="grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
           {areas.map((city) => (
             <article
@@ -68,7 +69,7 @@ export function Areas() {
               <img
                 loading="lazy"
                 src={
-                  '/maps/' + city.toLowerCase().replaceAll(' ', '-') + '.jpg'
+                  asset('/maps/' + city.toLowerCase().replaceAll(' ', '-') + '.jpg')
                 }
                 className="absolute inset-0 -z-20 size-full object-cover opacity-35"
                 alt=""

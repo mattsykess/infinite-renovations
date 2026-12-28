@@ -1,4 +1,5 @@
-﻿import { CircleCheck } from 'lucide-react'
+import { asset, serviceIntro, serviceImage } from './site'
+import { CircleCheck } from 'lucide-react'
 import { EstimateLink } from './Layout'
 import { Eyebrow } from './ui/Primitives'
 import { services } from './data/home'
@@ -19,11 +20,15 @@ export function Services({ service }: { service?: (typeof services)[number] }) {
     <div className="mx-auto max-w-[1080px] space-y-10 px-4 py-8 sm:px-7">
       <section className="grid gap-7 rounded-panel bg-paper/95 p-5 shadow-panel sm:p-8 lg:grid-cols-2 lg:gap-10">
         <figure className="relative aspect-[4/3] overflow-hidden rounded-lg bg-mist lg:aspect-auto lg:min-h-80">
+          {serviceImage ? (
+            <div className="contents" data-service-image="" dangerouslySetInnerHTML={{ __html: serviceImage }} />
+          ) : (
           <img
             className="absolute inset-0 size-full object-cover"
-            src={service ? `/${service.id}-showcase.webp` : '/open-kitchen.webp'}
+            src={asset(service ? `/${service.id}-showcase.webp` : '/open-kitchen.webp')}
             alt={page?.alt ?? 'Open kitchen with a marble island, pendant lights and pale wood flooring'}
           />
+          )}
         </figure>
         <div>
           {service && (
@@ -32,12 +37,16 @@ export function Services({ service }: { service?: (typeof services)[number] }) {
             </a>
           )}
           <h1 className="mt-2 mb-4 leading-tight">{service?.title ?? 'Interior Remodeling Services'}</h1>
-          <p>{page?.intro ?? `
+          {serviceIntro ? (
+            <div data-service-intro="" dangerouslySetInnerHTML={{ __html: serviceIntro }} />
+          ) : (
+          <p id="service-intro">{page?.intro ?? `
             Transform the interior of your home with Infinite Renovations.
             Whether you’re finishing an unused basement, updating a dated
             kitchen or refreshing a bathroom, our team handles the details from
             demolition to the final walkthrough.
           `}</p>
+          )}
           <div className="my-5 space-y-2 text-[13px] leading-snug text-heading">
             {page ? page.items.map((item) => (
               <p key={item} className="flex gap-2"><Check />{item}</p>

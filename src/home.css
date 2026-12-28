@@ -241,9 +241,11 @@
     @apply mb-1.5 text-sm;
   }
   .steps {
-    @apply my-8 flex flex-col gap-2 text-white md:min-h-72 md:flex-row lg:min-h-64;
+    @apply mt-2 mb-8 flex flex-col gap-2 text-white md:min-h-72 md:flex-row lg:min-h-64;
   }
   .steps button {
+    min-width: 0;
+    transition: flex-grow 550ms ease, padding 550ms ease, min-height 500ms ease;
     @apply relative isolate flex flex-wrap items-center gap-3 overflow-hidden rounded-xl bg-navy p-4 text-left md:flex-1 md:flex-col md:flex-nowrap md:px-3 md:text-center;
   }
   .steps button:before {
@@ -276,6 +278,35 @@
   }
   .steps span {
     @apply max-w-xs text-sm;
+  }
+  @media (width < 48rem) {
+    .steps button { min-height: 4rem; }
+    .steps button[aria-expanded='true'] { min-height: 13rem; }
+  }
+  .steps button[aria-expanded='true'] :is(b, strong, span) {
+    transition: opacity 280ms ease 180ms, translate 280ms ease 180ms;
+    @starting-style {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  .step-progress {
+    @apply absolute inset-x-0 bottom-0 h-1 origin-left bg-sky-300;
+    animation: step-fill 7s linear forwards;
+  }
+  .steps[data-paused='true'] .step-progress,
+  .steps:has(:focus-visible, :active) .step-progress {
+    animation-play-state: paused;
+  }
+  .paused .step-progress {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step-progress { display: none; }
+  }
+  @keyframes step-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
   .reviews {
     @apply relative mx-auto mt-10 mb-6 max-w-[900px];

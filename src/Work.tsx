@@ -1,4 +1,5 @@
-﻿import { useState, useRef } from 'react'
+import { asset } from './site'
+import { useState, useRef } from 'react'
 import { ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react'
 import { Action, Eyebrow } from './ui/Primitives'
 import { EstimateLink } from './Layout'
@@ -12,7 +13,7 @@ function Gallery({ project }: { project: Project }) {
     <div className="relative h-full overflow-hidden bg-navy">
       <img
         className="h-full min-h-48 w-full object-cover"
-        src={photo.src}
+        src={asset(photo.src)}
         alt={photo.alt}
       />
       {project.featured && (
@@ -123,7 +124,7 @@ export function Work() {
             <img
               loading="lazy"
               className="aspect-square w-full object-cover"
-              src={item.src}
+              src={asset(item.src)}
               alt={item.alt}
             />
             <span className="absolute top-3 left-3 rounded bg-royal px-2 py-1 text-xs font-bold text-white">
@@ -159,7 +160,7 @@ export function Work() {
               {detail.photos.length === 1 && (
                 <img
                   className="mb-4 w-full rounded-lg"
-                  src={detail.photos[0]!.src}
+                  src={asset(detail.photos[0]!.src)}
                   alt={detail.photos[0]!.alt}
                 />
               )}
@@ -177,7 +178,7 @@ export function Work() {
           ) : (
             <img
               className="mx-auto max-h-[70dvh] w-full object-contain"
-              src={detail.src}
+              src={asset(detail.src)}
               alt={detail.alt}
             />
           ))}

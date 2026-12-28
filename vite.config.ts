@@ -10,6 +10,7 @@ const pages = [
   'index.html',
   'about/index.html',
   'contact/index.html',
+  'privacy-policy/index.html',
   'services/index.html',
   ...services.map(({ path }) => path.slice(1) + 'index.html'),
   'completed-work/index.html',

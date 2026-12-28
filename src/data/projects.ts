@@ -65,7 +65,6 @@ export const comparisons: readonly (Photo & { title: string })[] = [
     title: 'Interior remodeling',
   },
   { ...refresh, title: 'Living room refresh' },
-  { ...painting, title: 'Interior painting' },
   {
     src: '/work.webp',
     alt: 'Finished wall on the left and exposed framing on the right.',

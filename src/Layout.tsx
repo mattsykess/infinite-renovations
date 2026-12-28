@@ -1,3 +1,4 @@
+import { asset } from './site'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import {
@@ -27,6 +28,7 @@ const company = [
   ['Completed Work', '/completed-work/'],
   ['Service Areas', '/service-areas/'],
   ['Contact Us', '/contact/'],
+  ['Privacy Policy', '/privacy-policy/'],
 ]
 
 function Dropdown({
@@ -160,7 +162,7 @@ export function Header() {
       </div>
       <div className="bar">
         <a className="logo" href="/" onClick={() => set(false)}>
-          <img src="/logo.png" alt={b.name} />
+          <img src={asset('/logo.png')} alt={b.name} />
         </a>
         <button
           className="menu"
@@ -213,7 +215,7 @@ export function Footer() {
       <div className="foot">
         <div>
           <a href="/">
-            <img src="/logo.png" width="118" alt={b.name} />
+            <img src={asset('/logo.png')} width="118" alt={b.name} />
           </a>
           <p>Serving Chicagoland homeowners since {b.since}.</p>
           <div className="flex flex-wrap gap-1.5">

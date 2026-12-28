@@ -1,3 +1,4 @@
+import { estimateUrl } from './site'
 import { useEffect, useState, type SubmitEvent } from 'react'
 import { Action } from './ui/Primitives'
 import { useLocation } from 'react-router-dom'
@@ -109,7 +110,7 @@ export function Estimate({
     const data = new FormData(form)
     set('pending')
     try {
-      const response = await fetch('/api/estimate', {
+      const response = await fetch(estimateUrl, {
         method: 'POST',
         body: data,
         signal: AbortSignal.timeout(20000),
@@ -133,7 +134,7 @@ export function Estimate({
       <form
         noValidate
         method="post"
-        action="/api/estimate"
+        action={estimateUrl}
         className={contact ? 'mx-auto max-w-4xl' : undefined}
         encType="multipart/form-data"
         onSubmit={submit}
@@ -255,11 +256,12 @@ export function Estimate({
             </span>
           </div>
         </fieldset>
-        {contact && (
-          <p className="mt-4 text-left text-xs">
-            By submitting this form, you agree that Infinite Renovations may contact you about this project.
-          </p>
-        )}
+        <p className="mt-4 text-left text-xs">
+          By submitting this form, you agree that Infinite Renovations may contact you about this project.{' '}
+          <a className="font-semibold underline underline-offset-2" href="/privacy-policy/" target="_blank" rel="noopener">
+            Privacy Policy (opens in a new tab)
+          </a>
+        </p>
       </form>
     </section>
   )
