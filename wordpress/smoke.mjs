@@ -39,7 +39,7 @@ MOCK);
 ]}})
 try {
 const base='http://127.0.0.1:9451'
-for(const path of ['/','/about/','/contact/','/privacy-policy/','/service-areas/','/completed-work/','/services/',...['kitchen-remodeling','bathroom-remodeling','basement-finishing','painting','flooring','home-repairs'].map(s=>'/services/'+s+'/'),'/missing/test/']){
+for(const path of ['/','/about/','/contact/','/privacy-policy/','/service-areas/','/completed-work/',...['kitchen-remodeling','bathroom-remodeling','basement-finishing','painting','flooring','home-repairs'].map(s=>'/services/'+s+'/'),'/missing/test/']){
 const r=await fetch(base+path)
 const h=await r.text()
 console.log(path,r.status,h.length,h.match(/<h1[^>]*>[^<]*/)?.[0])

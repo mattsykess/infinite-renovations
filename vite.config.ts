@@ -9,9 +9,10 @@ import { services } from './src/data/home.ts'
 const pages = [
   'index.html',
   'about/index.html',
+  'testimonials/index.html',
+  'ryan/index.html',
   'contact/index.html',
   'privacy-policy/index.html',
-  'services/index.html',
   ...services.map(({ path }) => path.slice(1) + 'index.html'),
   'completed-work/index.html',
   'service-areas/index.html',

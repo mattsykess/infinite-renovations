@@ -14,8 +14,8 @@ function Check() {
   )
 }
 
-export function Services({ service }: { service?: (typeof services)[number] }) {
-  const page = service && servicePages[service.id]
+export function Services({ service }: { service: (typeof services)[number] }) {
+  const page = servicePages[service.id]
   return (
     <div className="mx-auto max-w-[1080px] space-y-10 px-4 py-8 sm:px-7">
       <section className="grid gap-7 rounded-panel bg-paper/95 p-5 shadow-panel sm:p-8 lg:grid-cols-2 lg:gap-10">
@@ -25,18 +25,16 @@ export function Services({ service }: { service?: (typeof services)[number] }) {
           ) : (
           <img
             className="absolute inset-0 size-full object-cover"
-            src={asset(service ? `/${service.id}-showcase.webp` : '/open-kitchen.webp')}
+            src={asset(`/${service.id}-showcase.webp`)}
             alt={page?.alt ?? 'Open kitchen with a marble island, pendant lights and pale wood flooring'}
           />
           )}
         </figure>
         <div>
-          {service && (
-            <a href="/services/" className="text-xs font-bold text-brand underline underline-offset-4">
-              All services
-            </a>
-          )}
-          <h1 className="mt-2 mb-4 leading-tight">{service?.title ?? 'Interior Remodeling Services'}</h1>
+          <a href={services.find((item) => item.id === 'basement')!.path} className="text-xs font-bold text-brand underline underline-offset-4">
+            Basement Finishing
+          </a>
+          <h1 className="mt-2 mb-4 leading-tight">{service.title}</h1>
           {serviceIntro ? (
             <div data-service-intro="" dangerouslySetInnerHTML={{ __html: serviceIntro }} />
           ) : (

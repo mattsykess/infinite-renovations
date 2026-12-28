@@ -1,5 +1,4 @@
 import { asset } from './site'
-import { useState } from 'react'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { business, callUrl } from './data/business'
 import { Estimate, useEstimateService } from './Estimate'
@@ -16,39 +15,21 @@ const details = [
 ] as const
 
 function LocationPanel() {
-  const [office, setOffice] = useState(false)
   return (
     <div className="min-w-0">
       <div className="aspect-video overflow-hidden rounded-xl bg-mist">
-        {office ? (
           <iframe
             title="Infinite Renovations office in Schaumburg"
             className="size-full border-0"
             src={'https://www.google.com/maps?q=' + address + '&output=embed'}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
           />
-        ) : (
-          <a href="/service-areas/">
-            <img
-              className="size-full object-cover"
-              src={asset('/maps/chicagoland.png')}
-              alt="View our Chicagoland service areas"
-              loading="lazy"
-            />
-          </a>
-        )}
       </div>
       <div className="mt-4 flex justify-center gap-2">
-        {['Service area', 'Office map'].map((label, i) => (
-          <button
-            key={label}
-            type="button"
-            aria-pressed={office === (i === 1)}
-            onClick={() => setOffice(i === 1)}
-            className="rounded-full border border-brand px-4 py-2 text-xs font-bold text-brand aria-pressed:bg-brand aria-pressed:text-white"
-          >
-            {label}
-          </button>
-        ))}
+        <a href="/service-areas/" className="rounded-full border border-brand px-4 py-2 text-xs font-bold text-brand">Service area</a>
+        <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-brand bg-brand px-4 py-2 text-xs font-bold text-white">Open in Google Maps</a>
       </div>
     </div>
   )
@@ -124,7 +105,7 @@ export function Contact() {
           <strong className="font-heading text-lg">Not sure where to start?</strong>
           <p>Browse our remodeling services before requesting an estimate.</p>
         </div>
-        <Action icon="house" href="/services/">Explore services</Action>
+        <Action icon="house" href="/services/basement-finishing/">Explore services</Action>
       </div>
       <Estimate {...selection} contact />
     </div>

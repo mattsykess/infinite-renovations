@@ -23,7 +23,7 @@ export function Areas() {
               in Chicago’s Northwest Suburbs
             </span>
           </h1>
-          <Action icon="house" href="/services/">
+          <Action icon="house" href="/services/basement-finishing/">
             Our Services
           </Action>
           <EstimateLink />

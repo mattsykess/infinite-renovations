@@ -68,6 +68,12 @@
   .dropdown > button {
     @apply grid size-11 place-items-center text-brand lg:w-5 lg:text-heading;
   }
+  .dropdown > button.dropdown-trigger {
+    @apply flex min-h-11 w-auto items-center justify-center gap-1 px-0 text-heading hover:text-royal lg:gap-1.5;
+  }
+  .dropdown > button.dropdown-trigger svg {
+    @apply size-3.5 shrink-0;
+  }
   .submenu {
     @apply w-full border-t-4 border-royal bg-white lg:absolute lg:top-full lg:-left-4 lg:z-20 lg:w-[270px] lg:shadow-xl;
   }
@@ -83,6 +89,10 @@
     }
     .dropdown > a {
       flex: 1;
+    }
+    .dropdown {
+      justify-content: flex-start;
+      column-gap: 0.25rem;
     }
   }
   @media (width>=64rem) {
@@ -145,6 +155,11 @@
   }
   .showcase img {
     @apply absolute inset-0 -z-20 size-full object-cover;
+    opacity: 0;
+    transition: opacity 600ms ease;
+  }
+  .showcase img.is-active {
+    opacity: 1;
   }
   .showcase:before {
     content: '';
@@ -189,7 +204,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: url('/kitchen-after.webp') center / cover no-repeat;
+    background: url('/kitchen-after-generated.png') center / cover no-repeat;
   }
   .comparison > div:before {
     background-image: url('/kitchen-before.webp');
@@ -313,9 +328,11 @@
   }
   .reviews article {
     @apply mx-auto max-w-[460px] rounded-xl border-t-4 border-royal bg-white p-5 text-left text-sm shadow-panel sm:p-7;
+    transition: opacity 600ms ease, filter 600ms ease;
   }
   .reviews article[data-position='0'] {
     @apply relative z-10;
+    animation: review-enter 600ms ease both;
   }
   .reviews article:not([data-position='0']) {
     @apply absolute top-1/2 left-0 hidden max-h-52 w-[38%] -translate-y-1/2 overflow-hidden opacity-40 blur-[1px] md:block;
@@ -392,6 +409,39 @@
   .social:nth-child(5) {
     @apply bg-white text-brand;
   }
+}
+@keyframes review-enter {
+  from { opacity: 0.4; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes carousel-tick {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.carousel-clock {
+  position: relative;
+  display: block;
+  margin: 12px auto;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-brand);
+}
+.carousel-timer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  animation: carousel-tick 3s linear infinite;
+}
+.carousel-clock[data-paused='true'] .carousel-timer,
+.auto-carousel:focus-within .carousel-timer { animation-play-state: paused; }
+@media (hover: hover) {
+  .auto-carousel:hover .carousel-timer { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-timer, .reviews article[data-position='0'] { animation: none; }
+  .showcase img, .reviews article { transition: none; }
 }
 main h1:not(.hero h1) {
   font-size: clamp(1.8rem, 4vw, 2.6rem);

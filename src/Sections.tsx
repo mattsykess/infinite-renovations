@@ -15,6 +15,7 @@ import { reviews } from './data/reviews'
 import { EstimateLink } from './Layout'
 import { Eyebrow } from './ui/Primitives'
 import { business } from './data/business'
+import { CarouselClock } from './ui/CarouselClock'
 
 export function Hero() {
   return (
@@ -51,7 +52,7 @@ export function Showcase({
   }, [])
   const service = services[index]!
   return (
-    <section id="services" className="panel">
+    <section id="services" className="panel auto-carousel">
       <Eyebrow>What We Do</Eyebrow>
       <h2>Home Remodeling &amp; Interior Renovation</h2>
       <p>Explore our six services and choose the one that fits your project.</p>
@@ -68,7 +69,9 @@ export function Showcase({
           ][index],
         }}
       >
-        <img src={asset(`/${service.id}-showcase.webp`)} alt="" />
+        {services.map((item, i) => (
+          <img key={item.id} src={asset(`/${item.id}-showcase.webp`)} alt="" className={index === i ? 'is-active' : ''} />
+        ))}
         <div
           role="tablist"
           aria-label="Services"
@@ -126,6 +129,7 @@ export function Showcase({
           </div>
         </div>
       </div>
+      <CarouselClock reset={index} onAdvance={() => set((value) => (value + 1) % services.length)} />
     </section>
   )
 }
@@ -153,7 +157,6 @@ export function Why() {
         <div style={{ clipPath: 'inset(0 ' + (100 - value) + '% 0 0)' }} />
         <span>Before</span>
         <span>After</span>
-        <small className="photo-label">Kitchen design concept</small>
         <i style={{ left: value + '%' }}>
           <ChevronsLeftRight />
         </i>
@@ -257,10 +260,10 @@ export function Process() {
 export function Reviews() {
   const [current, set] = useState(1)
   return (
-    <section className="panel" id="testimonials">
+    <section className="panel auto-carousel" id="testimonials">
       <Eyebrow>What Clients Say</Eyebrow>
       <h2>What Our Customers Say</h2>
-      <div className="reviews" aria-live="polite">
+      <div className="reviews" aria-live="off" aria-label="Customer reviews" aria-roledescription="carousel">
         {reviews.map(({ name, text, rating }, i) => {
           const position = (i - current + 3) % 3
           return (
@@ -308,8 +311,9 @@ export function Reviews() {
           <ArrowRight />
         </button>
       </div>
+      <CarouselClock reset={current} onAdvance={() => set((value) => (value + 1) % reviews.length)} />
       <div className="review-actions">
-        <Action icon="star" href="/about/#testimonials">
+        <Action icon="star" href="/testimonials/">
           See All Testimonials
         </Action>
         <a

@@ -15,7 +15,8 @@ const { render } = await import('./node_modules/.cache/home-ssr/render.mjs')
 for await (const file of glob(['**/index.html', '404.html'], { cwd: 'dist' })) {
   const path = '/' + file.replaceAll('\\', '/').replace('index.html', '')
   const template = await readFile('dist/' + file, 'utf8')
-  const content = render(path)
+  const renderPath = path === '/testimonials/' ? '/about/#testimonials' : path === '/ryan/' ? '/about/#ryan' : path
+  const content = render(renderPath)
   if (!content.includes('<h1')) throw Error('Missing heading for ' + path)
   await writeFile(
     'dist/' + file,

@@ -6,7 +6,8 @@ import { business } from '../src/data/business.ts'
 const theme = {}
 const plugin = {}
 const names = {
-  '': 'Home', about: 'About', contact: 'Contact', services: 'Services',
+  '': 'Home', about: 'About', contact: 'Contact',
+  testimonials: 'Testimonials', ryan: 'Connect with Ryan',
   'service-areas': 'Service Areas', 'completed-work': 'Completed Work',
   'privacy-policy': 'Privacy Policy', '404': 'Page Not Found',
   ...Object.fromEntries(services.map(s => [s.path.slice(1,-1), s.title])),
@@ -31,7 +32,7 @@ for (const [path, name] of Object.entries(names)) {
     .replaceAll('action="/api/estimate"', 'action="__IR_REST__"')
   const view = 'views/' + (path || 'home') + '.html'
   const page = {name, title, description, view}
-  if (path === 'services' || path.startsWith('services/')) {
+  if (path.startsWith('services/')) {
     const intro = fragment.match(/<p id="service-intro">([\s\S]*?)<\/p>/)
     const image = fragment.match(/<figure[^>]*>(<img[^>]+>)<\/figure>/)
     if (!intro || !image) throw Error('Missing service content ' + file)

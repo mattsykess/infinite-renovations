@@ -30,8 +30,8 @@ function NotFound() {
         <p>The link may be outdated, or the page may have moved.</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
           <Action icon="house" href="/">Back to home</Action>
-          <a className="font-bold text-brand underline underline-offset-4" href="/services/">
-            Explore services
+          <a className="font-bold text-brand underline underline-offset-4" href={services.find((service) => service.id === 'basement')!.path}>
+            Browse basement finishing
           </a>
         </div>
       </section>
@@ -67,9 +67,10 @@ export function Pages() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about/" element={<About />} />
+            <Route path="/testimonials/" element={<About />} />
+            <Route path="/ryan/" element={<About />} />
             <Route path="/contact/" element={<Contact />} />
             <Route path="/privacy-policy/" element={<Privacy />} />
-            <Route path="/services/" element={<Services />} />
             {services.map((service) => (
               <Route key={service.id} path={service.path} element={<Services service={service} />} />
             ))}

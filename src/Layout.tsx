@@ -16,8 +16,8 @@ import { services, socials } from './data/home'
 import { Action } from './ui/Primitives'
 
 const about = [
-  ['Testimonials', '/about/#testimonials'],
-  ['Connect with Ryan', '/about/#ryan'],
+  ['Testimonials', '/testimonials/'],
+  ['Connect with Ryan', '/ryan/'],
 ]
 const serviceLinks = [2, 1, 0, 4, 3, 5].map((i) => [
   services[i]!.title,
@@ -76,11 +76,14 @@ function Dropdown({
         }
       }}
     >
-      <a href={href} aria-current={pathname === href ? 'page' : undefined}>
-        {title}
-      </a>
+      {title === 'Services' || title === 'About' ? null : (
+        <a href={href} aria-current={pathname === href ? 'page' : undefined}>
+          {title}
+        </a>
+      )}
       <button
         ref={trigger}
+        className={title === 'Services' || title === 'About' ? 'dropdown-trigger' : undefined}
         aria-expanded={open}
         aria-label={title + ' submenu'}
         onClick={(e) =>
@@ -92,6 +95,7 @@ function Dropdown({
           )
         }
       >
+        {(title === 'Services' || title === 'About') && <span>{title}</span>}
         <ChevronDown size={15} className={open ? 'rotate-180' : ''} />
       </button>
       {open && (
@@ -184,7 +188,7 @@ export function Header() {
             Home
           </a>
           <Dropdown title="About" href="/about/" items={about} />
-          <Dropdown title="Services" href="/services/" items={serviceLinks} />
+          <Dropdown title="Services" href={services[0]!.path} items={serviceLinks} />
           <a
             href="/completed-work/"
             aria-current={pathname === '/completed-work/' ? 'page' : undefined}

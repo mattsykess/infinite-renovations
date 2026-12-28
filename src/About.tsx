@@ -61,7 +61,7 @@ function Story() {
             repainting the living room. We start by asking what you’d like to
             change and how you use the space.
           </p>
-          <Action icon="message" href="/about/#ryan">
+          <Action icon="message" href="/ryan/">
             Connect with Ryan
           </Action>
         </div>
@@ -124,7 +124,7 @@ function Story() {
             </article>
           ))}
         </div>
-        <Action icon="message" href="/about/#testimonials">
+        <Action icon="message" href="/testimonials/">
           Read testimonials
         </Action>
       </section>
@@ -160,8 +160,8 @@ function ReviewIntro() {
           {testimonials.slice(1, 5).map((item) => (
             <div key={item.name}>
               <Stars rating={item.rating} />
-              <p>?{item.text.split('. ')[0]}??</p>
-              <b>{item.name} ? Google</b>
+              <p>“{item.text.split('. ')[0]}”</p>
+              <b>{item.name} · Google</b>
             </div>
           ))}
         </div>
@@ -181,11 +181,11 @@ function ReviewIntro() {
         <div>
           <strong>{average.toFixed(1)}</strong>
           <Stars />
-          <span>Average of featured reviews</span>
+          <span>Average of published reviews</span>
         </div>
         <div>
           <strong>{testimonials.length}</strong>
-          <span>Featured reviews</span>
+          <span>Published reviews</span>
         </div>
         <a
           href="https://www.google.com/maps/place/?q=place_id:ChIJNem-zV8ND4gRe1vpOavTGGw"
@@ -226,7 +226,7 @@ function Testimonials() {
                 <Zap size={13} className="shrink-0 fill-brand text-brand" />
                 {r.highlight}
               </h3>
-              <blockquote>“{r.text}”</blockquote>
+              {r.text ? <blockquote>“{r.text}”</blockquote> : <p className="my-5">{r.note || 'Rating only — no written review.'}</p>}
               <strong>{r.name}</strong>
             </article>
           ))}
